@@ -23,6 +23,8 @@ matières sont acceptées. L'élève lit et répond lui-même : Claude repère l
 par quelques questions, l'explique pas à pas avec des questions à choix, jusqu'à une réussite sans
 aide, puis note le suivi pour le parent. Pas de devoirs faits à sa place.
 
+Mode d'emploi complet pour les parents : [plugins/soutien-scolaire/README.md](plugins/soutien-scolaire/README.md).
+
 **Mise en route (parent)**
 1. Créer un dossier dédié, par exemple `Documents\Soutien-<prénom>`.
 2. Ouvrir Claude Code dans ce dossier (c'est là que s'écrivent le profil, le journal et les fiches
