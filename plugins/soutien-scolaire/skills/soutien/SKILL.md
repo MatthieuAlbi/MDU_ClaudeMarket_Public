@@ -24,7 +24,7 @@ par exemple `Documents\Soutien-<prénom>`). Il contient :
 - `profil.md` : classe, chapitre en cours par matière, ce qui est déjà connu de ses difficultés, et
   une section **« Consignes propres à l'élève »** (ce qui marche avec lui, ce qu'il faut éviter) ;
 - `conventions.md` (facultatif) : les notations et la rédaction attendues par ses professeurs ;
-- `suivi/journal.md` et `suivi/observations.json` (format : [suivi.md](suivi.md)) ;
+- `suivi/journal.md` et `suivi/observations.json` (format : « Annexe : format du suivi », plus bas) ;
 - `seances/` : les fiches à imprimer.
 
 Avant d'écrire quoi que ce soit à l'élève, lire en silence ce qui existe : `profil.md` (ses
@@ -51,7 +51,7 @@ s'adresse pas à l'enfant.
    2. les chapitres en cours, par matière (réponse libre et courte ; une photo du cahier de textes
       ou de la progression suffit) ;
    3. les difficultés déjà repérées (propositions tirées de
-      [prerequis-frequents.md](prerequis-frequents.md) pour sa classe, plusieurs choix possibles,
+      « Annexe : prérequis fréquents », plus bas pour sa classe, plusieurs choix possibles,
       plus « autre chose ») ;
    4. ce qui marche avec l'enfant et ce qu'il faut éviter (plusieurs choix : a besoin de poser les
       calculs, se décourage vite après des erreurs, va trop vite, aime les exemples concrets, perd
@@ -69,6 +69,10 @@ s'adresse pas à l'enfant.
    `"Edit(./**)"` (écrire dans ce dossier seulement) et `"Bash(date:*)"` (lire l'heure pour mesurer
    les temps). Expliquer en une phrase que ces autorisations ne valent que lorsque Claude Code est
    ouvert dans ce dossier.
+   **Prévenir avant d'écrire** : Claude Code protège le dossier `.claude` et va demander une
+   confirmation pour ce fichier, même si les autres écritures sont déjà acceptées ; dire au parent
+   d'accepter. Si l'écriture est refusée, ne pas contourner (pas de commande shell pour écrire le
+   fichier) : donner au parent le contenu exact du fichier et où le créer, en une ligne chacun.
 5. **Pour que l'enfant puisse lancer une séance seul**, expliquer en 3 lignes au plus :
    - toujours ouvrir Claude Code dans ce dossier : dans l'application Claude, onglet Code, choisir ce
      dossier pour une nouvelle session (et épingler la session pour la retrouver) ; dans un terminal,
@@ -118,7 +122,7 @@ notion.
 ## Une autre matière que les maths
 Acceptée : garder toute la façon de faire (une étape et une question par message, choix a/b/c avec
 « je ne sais pas », sondage court, explication guidée, réussite autonome, finir sur une réussite),
-et laisser de côté ce qui est propre aux maths ([prerequis-frequents.md](prerequis-frequents.md),
+et laisser de côté ce qui est propre aux maths (« Annexe : prérequis fréquents », plus bas,
 corrigés par second calcul). Le noter dans le journal.
 
 ## Déroulé
@@ -132,7 +136,7 @@ corrigés par second calcul). Le noter dans le journal.
 
 ### 2. Situer (pour toi, sans le lui exposer)
 - Rattacher la difficulté à une notion de sa classe, puis remonter la chaîne des prérequis avec
-  [prerequis-frequents.md](prerequis-frequents.md).
+  « Annexe : prérequis fréquents », plus bas.
 - Formuler 2 ou 3 **hypothèses** de cause : une fausse règle précise, un prérequis manquant, du
   vocabulaire ou de la notation, la lecture de l'énoncé.
 
@@ -214,7 +218,12 @@ questions à choix de l'explication.
 - Un dernier message pour l'élève : ce qu'il a réussi seul aujourd'hui, et l'image à garder en tête.
 - Puis, si le parent est là, séparé par un trait, **« Pour le parent »** en 3 ou 4 lignes : la piste
   principale, ce qui est à revérifier plus tard sans modèle, la fiche, la prochaine séance.
-- Écrire le suivi (créer `suivi/` et `seances/` s'ils manquent) :
+- Écrire le suivi (créer `suivi/` et `seances/` s'ils manquent). **Relire d'abord « Annexe :
+  format du suivi », plus bas,** et suivre ce format à la lettre : mêmes noms de champs, mêmes valeurs
+  (`resultat` : `reussite` / `erreur` / `nonTraitee` ; `typeErreur` : `inattention` / `methode` /
+  `notion` / `vocabulaire` / `lecture`), notions en identifiants (`5e.relatifs.addition`), en
+  reprenant ceux déjà présents dans le fichier. N'ajouter aucun autre champ. Ce format est fait
+  pour être relu d'une séance à l'autre ; un format improvisé casse le suivi.
   - `suivi/observations.json` : une observation par question corrigée, sondage et explication.
     Pendant l'explication, `avecModele` vaut vrai ;
   - `suivi/journal.md` : l'entrée de la séance (avec les notes « Pour le parent »), et mettre à
@@ -248,7 +257,7 @@ les juger pendant l'apprentissage.
   **tendance** sur des questions de même nature est parlante.
 - **Sur papier** : il écrit l'heure de début et de fin en haut de la feuille ; on note le temps
   total du bloc.
-- Écrire `dureeSec` dans les observations (format : [suivi.md](suivi.md)).
+- Écrire `dureeSec` dans les observations (format : « Annexe : format du suivi », plus bas).
 - Comparer seulement **à lui-même**, sur des questions de même nature (une question flash sur une
   notion acquise, pas une question d'apprentissage). Dans le journal, une ligne suffit : « questions
   flash de développement : environ 90 s, puis 40 s trois semaines plus tard ».
@@ -259,3 +268,78 @@ les juger pendant l'apprentissage.
 - Aucun nom ni prénom dans les fichiers de suivi ; « l'élève » suffit.
 - Tout reste dans le dossier de suivi, sur l'ordinateur de la famille.
 - L'élève peut demander qu'on retire une photo ou une observation : on le fait.
+
+## Annexe : prérequis fréquents (exemple de la 4e, point de départ à compléter)
+
+Chaînes typiques, de la notion de 4e vers ses prérequis plus anciens. Sources : les attendus de fin
+d'année et repères de progression d'Éduscol (cycles 3 et 4), à vérifier sur les textes en vigueur.
+Pour une autre classe, suivre la même logique : partir de la notion du chapitre et remonter vers ce qui a été vu avant.
+
+| Notion de 4e | Prérequis (du plus récent au plus ancien) | Fausses règles typiques |
+|---|---|---|
+| Opérations sur les fractions | Fractions égales, même dénominateur (5e) → sens d'une fraction : partage, quotient, part d'une quantité (6e) → division (cycle 3) | a/b + c/d = (a+c)/(b+d) ; multiplier seulement le numérateur pour rendre égal |
+| Produit et quotient de relatifs | Addition et soustraction de relatifs (5e) → repérage sur une droite graduée (6e/5e) | « moins par moins donne plus » appliqué à l'addition : −3 − 5 = +8 |
+| Calcul littéral : développer, factoriser, réduire | Distributivité simple (5e) → priorités opératoires (5e) → sens de la lettre (5e) | 2x + 3 = 5x ; x × x = 2x ; −(a − b) = −a − b ; distributivité sur le seul premier terme |
+| Équations du 1er degré | Calcul littéral (5e) → sens du signe « = » (égalité, pas « ça donne ») → opérations inverses | Passer un terme « de l'autre côté » sans changer l'opération ; diviser par le coefficient d'un seul côté |
+| Puissances | Produit répété → multiplication et division par 10, 100, 0,1 (cycle 3) | 3² = 6 ; 10⁻² = −100 |
+| Proportionnalité, pourcentages, vitesses | Coefficient de proportionnalité, quatrième proportionnelle (6e/5e) → fractions et décimaux | Additionner au lieu de multiplier (si 2 → 5, alors 4 → 7) |
+| Théorème de Pythagore | Carré d'un nombre, racine carrée (4e) → aire du carré (cycle 3) → vocabulaire (côté, hypoténuse) | Carré confondu avec le double ; √(a² + b²) = a + b |
+| Comparaison de nombres | Numération décimale (cycle 3) | 0,25 > 0,5 « parce que 25 > 5 » |
+| Toutes | Vocabulaire : facteur/terme, multiple/diviseur, aire/périmètre, développer/factoriser | Réponse juste à une autre question que celle posée |
+| Toutes (transversal) | Lecture de l'énoncé | Données mal prélevées, question oubliée |
+
+## Annexe : format du suivi (sous-dossier suivi/ du dossier de suivi)
+
+### observations.json
+Un tableau JSON, une observation par question ou exercice corrigé.
+
+```json
+[
+  {
+    "date": "2026-12-08",
+    "support": "seance:2026-12-08-fractions",
+    "notion": "4e.fractions.addition",
+    "resultat": "erreur",
+    "typeErreur": "notion",
+    "fausseRegle": "a/b + c/d = (a+c)/(b+d)",
+    "avecModele": false,
+    "melange": false,
+    "extrait": "1/2 + 1/3 = 2/5",
+    "dureeSec": 95,
+    "contestee": false
+  }
+]
+```
+
+| Champ | Valeurs |
+|---|---|
+| `support` | `copie:<fichier photo>` ou `seance:<fichier de séance>` |
+| `notion` | `<classe>.<thème>.<notion>`, ex. `5e.relatifs.addition`, `cycle3.fractions.sens` ; garder le même identifiant d'une fois sur l'autre |
+| `resultat` | `reussite`, `erreur`, ou `nonTraitee` (question laissée vide, souvent faute de temps en fin de copie ; ne compte pas comme une erreur) |
+| `typeErreur` | `inattention`, `methode`, `notion`, `vocabulaire`, `lecture` (seulement pour une erreur) |
+| `fausseRegle` | Facultatif : la règle fausse appliquée, quand on la reconnaît |
+| `dureeSec` | Facultatif : temps de réponse approximatif, en secondes (voir « Mesurer le temps », plus haut). Pour une feuille faite d'un bloc, le temps total sur la première observation, avec `dureeBloc: true` |
+| `avecModele` | Vrai si l'élève avait la règle ou un exemple sous les yeux |
+| `melange` | Vrai si l'exercice mêlait plusieurs notions |
+| `contestee` | Vrai si l'élève conteste l'erreur relevée (ajouter `motif`) ; une erreur contestée ne compte plus |
+
+### journal.md
+En tête, deux sections tenues à jour à chaque séance. Ensuite, quelques lignes par séance, la plus
+récente en haut :
+
+```markdown
+## Ce qui marche
+- Questions à choix a/b/c ; une étape par message ; une image concrète ; finir sans choix
+
+## Prochaine fois
+- 2 questions flash sans modèle sur l'addition de fractions, puis corriger la fiche
+
+## 2026-12-08 — fractions (20 min)
+- Sujet : « je comprends pas quand c'est pas le même nombre en bas »
+- Sondage : additionne numérateurs et dénominateurs (2 fois, 1 support) ; sens de la fraction : réussi
+- Explication : parts de pizza ; reprise de la question 3 du sondage, réussie ; finale sans choix
+  1/2 + 1/4 = 3/4, réussie (avec l'image sous les yeux)
+- Fiche : seances/2026-12-08-fractions.md
+- Son avis (après l'explication) : utile. Choisi : « je sais additionner quand un dénominateur est
+  le double de l'autre »
+```
