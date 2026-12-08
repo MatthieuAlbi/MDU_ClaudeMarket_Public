@@ -1,0 +1,19 @@
+{
+  "name": "mdu-claude-market",
+  "owner": {
+    "name": "MatthieuAlbi"
+  },
+  "metadata": {
+    "description": "Skills Claude Code partagées : outils du quotidien, utilisables par tous."
+  },
+  "plugins": [
+    {
+      "name": "soutien-scolaire",
+      "source": "./plugins/soutien-scolaire",
+      "description": "Séance de soutien scolaire en direct avec un collégien : trouver la vraie cause d'un blocage, l'expliquer pas à pas avec des questions à choix, et garder un suivi pour le parent.",
+      "version": "1.0.0",
+      "category": "education",
+      "keywords": ["soutien scolaire", "maths", "collège", "tutorat", "français"]
+    }
+  ]
+}
