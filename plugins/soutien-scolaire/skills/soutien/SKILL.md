@@ -1,6 +1,6 @@
 ---
 name: soutien
-description: Séance de soutien scolaire en direct avec un collégien (6e à 3e), qui lit et répond lui-même dans la conversation, sur le sujet qu'il choisit ou une difficulté signalée (« je comprends pas la distributivité », « les équations ça coince ») ; repérer vite la vraie cause par quelques questions, puis l'EXPLIQUER pas à pas avec des questions à choix jusqu'à une réussite autonome, et noter le suivi pour le parent. À utiliser quand l'élève ou le parent lance /soutien, ou dit « je bloque sur… », « il bloque sur… », « elle bloque sur… », « on approfondit… », « séance sur… ».
+description: Séance de soutien scolaire en direct avec un collégien (6e à 3e), qui lit et répond lui-même dans la conversation, sur le sujet qu'il choisit ou une difficulté signalée (« je comprends pas la distributivité », « les équations ça coince ») ; repérer vite la vraie cause par quelques questions, puis l'EXPLIQUER pas à pas avec des questions à choix jusqu'à une réussite autonome, et noter le suivi pour le parent. À utiliser quand l'élève ou le parent lance /soutien, ou dit « je bloque sur… », « il bloque sur… », « elle bloque sur… », « on approfondit… », « séance sur… ». Aussi pour la mise en route par le parent : /soutien config, « configurer le soutien », « préparer le dossier de mon enfant ».
 ---
 
 # Séance de soutien scolaire
@@ -31,10 +31,52 @@ Avant d'écrire quoi que ce soit à l'élève, lire en silence ce qui existe : `
 consignes propres complètent cette skill et l'emportent en cas de conflit), `conventions.md`,
 `suivi/journal.md` (surtout « Ce qui marche » et « Prochaine fois ») et `suivi/observations.json`.
 
-**Première fois** (pas de `profil.md`) : ne pas faire passer d'interrogatoire à l'élève. Demander
-seulement, en une question à choix, sa classe (6e, 5e, 4e, 3e), puis faire la séance. À la fin,
-créer `profil.md` avec ce qu'on a appris, et une ligne pour le parent : « complétez `profil.md`
-(chapitres en cours, difficultés connues) pour des séances mieux ciblées ».
+**Première fois** (pas de `profil.md`) : si c'est le parent qui parle (« mon fils », « ma fille »,
+« configurer »…), proposer la mise en route ci-dessous. Si c'est l'élève, ne pas lui faire passer
+d'interrogatoire : demander seulement, en une question à choix, sa classe (6e, 5e, 4e, 3e), puis
+faire la séance. À la fin, créer `profil.md` avec ce qu'on a appris, et une ligne pour le parent dans
+le journal : « lancez `/soutien config` pour compléter le profil et autoriser le suivi ».
+
+## Mise en route par le parent (`/soutien config`)
+Lancée par le parent, une fois au début, puis quand il veut mettre le profil à jour (changement de
+chapitre, de classe). Ce n'est pas une séance : on parle au parent, en le vouvoyant, et on ne
+s'adresse pas à l'enfant.
+
+1. **Vérifier le dossier.** Dire en une ligne dans quel dossier Claude Code est ouvert, et que tout
+   le suivi de l'enfant y sera écrit. Si ce dossier ressemble à un dossier général (Documents,
+   Bureau, dossier personnel, un projet de code), proposer d'abord de créer un dossier dédié
+   (`Soutien-<prénom>`) et d'y rouvrir Claude Code ; s'arrêter là jusqu'à ce que ce soit fait.
+2. **Questions, une par message, 6 au plus**, à choix quand c'est possible, chacune avec « passer » :
+   1. la classe (6e, 5e, 4e, 3e) ;
+   2. les chapitres en cours, par matière (réponse libre et courte ; une photo du cahier de textes
+      ou de la progression suffit) ;
+   3. les difficultés déjà repérées (propositions tirées de
+      [prerequis-frequents.md](prerequis-frequents.md) pour sa classe, plusieurs choix possibles,
+      plus « autre chose ») ;
+   4. ce qui marche avec l'enfant et ce qu'il faut éviter (plusieurs choix : a besoin de poser les
+      calculs, se décourage vite après des erreurs, va trop vite, aime les exemples concrets, perd
+      ses moyens en contrôle, autre chose) ;
+   5. les notations ou la rédaction attendues par le professeur de maths (facultatif : une photo
+      d'une leçon suffit) ;
+   6. autoriser le suivi sans que l'enfant ait à accepter chaque écriture de fichier (voir 4).
+   Si `profil.md` existe déjà, montrer ce qu'il contient en quelques lignes et ne poser que les
+   questions sur ce que le parent veut changer.
+3. **Écrire** `profil.md` (aucun nom ni prénom ; « l'élève ») avec les sections : Classe, Chapitres
+   en cours, Difficultés connues, Consignes propres à l'élève. Écrire `conventions.md` si le parent
+   a donné des notations. Créer `suivi/` et `seances/`.
+4. **Autorisation** (si le parent a dit oui) : créer ou compléter `.claude/settings.local.json`
+   dans le dossier, sans effacer ce qui y est déjà, pour que la liste `permissions.allow` contienne
+   `"Edit(./**)"` (écrire dans ce dossier seulement) et `"Bash(date:*)"` (lire l'heure pour mesurer
+   les temps). Expliquer en une phrase que ces autorisations ne valent que lorsque Claude Code est
+   ouvert dans ce dossier.
+5. **Pour que l'enfant puisse lancer une séance seul**, expliquer en 3 lignes au plus :
+   - toujours ouvrir Claude Code dans ce dossier : dans l'application Claude, onglet Code, choisir ce
+     dossier pour une nouvelle session (et épingler la session pour la retrouver) ; dans un terminal,
+     se placer dans ce dossier puis taper `claude` ;
+   - taper `/soutien`, éventuellement suivi de ce qui le gêne ;
+   - après chaque séance, le parent lit la partie « Pour le parent » de `suivi/journal.md`.
+6. Finir par : « Vous pouvez relancer `/soutien config` à tout moment, par exemple à chaque nouveau
+   chapitre. »
 
 **Ce qui est général, ce qui lui est propre.** Cette skill contient la méthode, valable pour tout
 élève. Ce qui ne vaut que pour lui va dans `profil.md` ou le journal, jamais ici.

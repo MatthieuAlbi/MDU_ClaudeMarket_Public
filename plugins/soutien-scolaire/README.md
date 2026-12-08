@@ -25,10 +25,21 @@ Dans Claude Code, taper ces deux lignes, l'une après l'autre :
 
 Puis redémarrer Claude Code (ou ouvrir une nouvelle conversation).
 
-## Préparer le dossier de suivi (une fois)
+## Mise en route (une fois, 5 minutes)
 1. Créer un dossier dédié, par exemple `Documents\Soutien-<prénom>`.
 2. Ouvrir Claude Code **dans ce dossier** : dans l'application, choisir ce dossier en démarrant une
    session ; dans un terminal, `cd` vers ce dossier puis `claude`.
+3. Taper `/soutien config`. Claude vous pose 6 questions au plus, la plupart à choix : la classe,
+   les chapitres en cours, les difficultés connues, ce qui marche avec votre enfant, les notations
+   du professeur de maths, et s'il peut écrire le suivi sans demander à chaque fois. Chaque
+   question peut être passée.
+4. Claude prépare le dossier : le profil, le dossier de suivi et, si vous l'avez accepté,
+   l'autorisation d'écrire **dans ce dossier seulement** (pour que votre enfant n'ait pas à
+   accepter chaque écriture quand il est seul).
+
+Relancez `/soutien config` quand vous voulez mettre le profil à jour : nouveau chapitre, nouvelle
+difficulté repérée, nouvelle classe. Si vous sautez cette étape, la première séance demande juste la
+classe à l'enfant et crée un profil minimal.
 
 C'est dans ce dossier que Claude écrit, au fil des séances :
 - `profil.md` : la classe, les chapitres en cours, ce qui marche avec votre enfant ;
@@ -36,8 +47,9 @@ C'est dans ce dossier que Claude écrit, au fil des séances :
 - `suivi/observations.json` : le détail des réponses (pour suivre les progrès) ;
 - `seances/` : les fiches d'exercices à imprimer, avec le corrigé sur une page à part.
 
-Aucun nom n'y est écrit, et tout reste sur votre ordinateur. Quand Claude demande l'autorisation
-d'écrire un fichier dans ce dossier, acceptez : sinon le suivi n'est pas gardé.
+Aucun nom n'y est écrit, et tout reste sur votre ordinateur. Si vous n'avez pas donné l'autorisation
+pendant la mise en route, Claude demande avant d'écrire un fichier : acceptez, sinon le suivi n'est
+pas gardé.
 
 ## Faire une séance
 1. Ouvrir Claude Code dans le dossier de suivi.
@@ -48,15 +60,19 @@ d'écrire un fichier dans ce dossier, acceptez : sinon le suivi n'est pas gardé
 4. À la fin, Claude écrit quelques lignes « Pour le parent » : la piste principale, ce qu'il
    faudra revérifier, la fiche à imprimer, l'idée pour la prochaine séance.
 
-Votre enfant peut aussi lancer une séance seul : il choisit le sujet, et les notes pour vous vont
-dans le journal sans lui être affichées.
+## Votre enfant, seul, quand il veut
+Votre enfant peut lancer une séance seul, à tout moment, sur ce qui le gêne :
+- ouvrir Claude Code dans **son** dossier (dans l'application, épinglez la session pour qu'il la
+  retrouve facilement) ;
+- taper `/soutien`, éventuellement suivi du sujet : `/soutien les fractions me gênent`. Sans
+  sujet, Claude lui demande sur quoi il veut travailler et lui propose des idées.
 
-## Après la première séance (5 minutes, conseillé)
-Ouvrir `profil.md` et compléter : les chapitres en cours par matière, les difficultés que vous
-connaissez, ce qui le motive ou le bloque, et une section « Consignes propres à l'élève » (par
-exemple : « a besoin de poser les calculs », « se décourage vite après deux erreurs »). Claude en
-tient compte à chaque séance, et ces consignes passent avant la méthode générale. Si vous avez les
-notations du professeur de maths, les noter dans un fichier `conventions.md`.
+Claude ne fait pas ses devoirs à sa place : sur un exercice à rendre, il l'aide à trouver lui-même,
+par étapes. Les notes pour vous vont dans `suivi/journal.md` sans lui être affichées : lisez-les de
+temps en temps.
+
+Vous pouvez aussi modifier `profil.md` à la main : Claude en tient compte à chaque séance, et la
+section « Consignes propres à l'élève » passe avant la méthode générale.
 
 ## Conseils
 - Une séance courte et régulière (2 par semaine) vaut mieux qu'une longue.
