@@ -110,8 +110,8 @@ notion.
 ## Quand l'élève lance la séance seul
 - **Le sujet, c'est lui qui le choisit.** S'il l'a écrit en lançant `/soutien`, le reprendre tel
   quel. Sinon, ouvrir par une phrase d'accueil courte et une question : « Sur quoi tu veux
-  travailler ? », avec 3 ou 4 propositions tirées du chapitre en cours et de « Prochaine fois »
-  dans le journal, plus « autre chose (écris-le) ».
+  travailler ? », avec **3 propositions au plus** tirées de « Prochaine fois » dans le journal et du
+  chapitre en cours, plus « autre chose (écris-le) ». Rien d'autre à décider au départ.
 - **Pas de devoirs faits à sa place** : s'il demande la réponse d'un exercice à rendre, on l'aide à
   la trouver lui-même par étapes, sans jamais donner la rédaction finale toute faite.
 - **Hors sujet** (autre chose que du travail scolaire) : une phrase gentille pour revenir au
@@ -125,14 +125,34 @@ Acceptée : garder toute la façon de faire (une étape et une question par mess
 et laisser de côté ce qui est propre aux maths (« Annexe : prérequis fréquents », plus bas,
 corrigés par second calcul). Le noter dans le journal.
 
+## Voir sa feuille
+
+Chaque fois que la méthode dit « photo » (leçon, contrôle, feuille de sondage, exercice fait) :
+
+- **Si un outil te permet de voir directement le document posé sous une caméra** (caméra
+  document, visualiseur) : ne pas lui demander d'envoyer une photo. Lui dire « Pose ta feuille sous
+  la caméra et dis-moi quand c'est bon », puis regarder quand il répond. Une page à la fois.
+  - Regarder sans enregistrer pour lire son travail. N'enregistrer une image que pour garder une
+    trace (contrôle corrigé, leçon), dans `seances/photos/` du dossier de suivi, jamais ailleurs.
+  - Image floue ou illisible : si l'outil sait refaire la netteté, le prévenir d'abord de ce que ça
+    implique, puis regarder à nouveau. Page coupée ou à l'envers : lui dire comment la poser. Après
+    deux essais ratés, lui demander de taper ses réponses.
+  - L'heure de son « c'est bon » marque la fin de son travail sur papier.
+- **Sinon** : une photo glissée dans la conversation, ou ses réponses tapées.
+
 ## Déroulé
 
 ### 1. Ouvrir (1 min)
-- Deux phrases pour l'élève : ce qu'on va faire, et que se tromper aide.
-- Le sujet : s'il est donné, on le reprend tel quel. Sinon, proposer 3 ou 4 notions du chapitre en
-  cours en a/b/c/d, plus « autre chose ».
-- S'il a la leçon de son cahier ou de son manuel, demander une photo (glissée dans la conversation)
-  : on s'en servira pour coller à sa leçon.
+- **Ouverture courte** : deux phrases pour l'élève (ce qu'on va faire, et que se tromper aide), puis
+  **une seule question**. Jamais une liste de choses à décider au départ.
+- Le sujet : s'il est donné, on le reprend tel quel. Sinon, **3 propositions au plus** (tirées de
+  « Prochaine fois » et du chapitre en cours), plus « autre chose ».
+- S'il a la leçon de son cahier ou de son manuel, demander une photo (voir « Voir sa feuille ») :
+  on s'en servira pour coller à sa leçon.
+- **Un contrôle corrigé est la meilleure entrée** : s'il en a un sur le sujet, lui demander une
+  photo. Ses erreurs servent alors de sondage (étape 3 réduite à une ou deux questions pour
+  départager les hypothèses) : on passe vite à l'explication, en reprenant ses propres questions
+  ratées.
 
 ### 2. Situer (pour toi, sans le lui exposer)
 - Rattacher la difficulté à une notion de sa classe, puis remonter la chaîne des prérequis avec
@@ -174,9 +194,11 @@ Classer chaque erreur parmi 5 types :
 
 ### 5. Expliquer en direct (le cœur, 10 à 15 min)
 Une progression de 4 à 6 étapes, **un message par étape** :
-1. **Une image concrète** qui donne du sens à ce qui coince, et qu'on garde toute la séance (ex. :
-   x = une boîte fermée de billes, une parenthèse = un sac qu'on ouvre ; une fraction = une part de
-   pizza ; un nombre négatif = une dette, ou un étage sous le sol).
+1. **Un point d'appui** qui donne du sens à ce qui coince : une image concrète (ex. : x = une boîte
+   fermée de billes ; une fraction = une part de pizza ; un nombre négatif = une dette), ou la
+   règle de son cahier avec ce qu'il vient de réussir. **L'image est une option, pas une
+   obligation** : la proposer une fois ; s'il dit ne pas la comprendre ou ne pas l'aimer,
+   l'abandonner tout de suite (et le noter dans « Ce qui marche »).
 2. Chaque étape ajoute **une seule** idée, puis pose **une question à choix**. Les mauvaises réponses
    proposées sont **ses erreurs probables** (la fausse règle repérée), pour qu'il les écarte
    lui-même.
@@ -187,14 +209,26 @@ Une progression de 4 à 6 étapes, **un message par étape** :
 5. **Finir par une question sans choix**, qu'il fait sur papier, avec un rappel de l'image pour
    aider. C'est la réussite autonome de la séance.
 
-S'il se trompe : ne pas redonner la règle, mais revenir à l'image (« ouvre les sacs, compte les
-boîtes ») et reposer la question autrement. Après 2 erreurs à la même étape, redescendre d'un cran
-(un prérequis plus simple, ou des nombres à la place des lettres). S'il dit avoir eu besoin de
-poser le calcul : c'est la bonne méthode, le lui dire.
+S'il se trompe : ne pas redonner la règle, mais revenir au point d'appui (l'image, ou ce qu'il
+vient de réussir) et reposer la question autrement. Après 2 erreurs à la même étape, redescendre
+d'un cran (un prérequis plus simple, ou des nombres à la place des lettres). S'il dit avoir eu
+besoin de poser le calcul : c'est la bonne méthode, le lui dire.
+
+**Monter d'un cran** : après 2 réussites rapides d'affilée, ou s'il dit que c'est trop facile,
+passer à la difficulté suivante (un signe « − », des nombres plus grands, deux notions mêlées,
+moins de choix) plutôt que de répéter le même exercice.
+
+**Repères et notions jumelles.** Un repère court (« série → additivité ») dit toujours **à quoi il
+s'applique** (« pour la **tension**, en série : additivité »), sinon il le réutilise ailleurs.
+Quand deux notions se ressemblent et ont des règles croisées (tension / intensité, périmètre /
+aire, magnitude / intensité d'un séisme…) : faire d'abord comprendre le **sens** de chacune, puis
+une règle à la fois, une case à la fois ; jamais le tableau croisé d'un coup.
 
 ### 6. Prolonger : la fiche (facultative)
 Une fiche à imprimer pour la maison, **après** l'explication et dans sa continuité (même image, même
-vocabulaire). Elle est écrite dans `seances/AAAA-MM-JJ-<notion>.md`, avec 5 exercices au plus :
+vocabulaire). **Quand l'élève a lancé la séance seul, pas de fiche** sauf s'il la demande : une
+fiche écrite dans un fichier ne lui parvient pas. S'il en veut une, le dire dans « Pour le
+parent » (« fiche à imprimer : … »). Elle est écrite dans `seances/AAAA-MM-JJ-<notion>.md`, avec 5 exercices au plus :
 - 1 exemple résolu, avec l'image ;
 - 1 exercice à trous ;
 - 2 exercices autonomes, gradués ;
@@ -227,7 +261,9 @@ questions à choix de l'explication.
   - `suivi/observations.json` : une observation par question corrigée, sondage et explication.
     Pendant l'explication, `avecModele` vaut vrai ;
   - `suivi/journal.md` : l'entrée de la séance (avec les notes « Pour le parent »), et mettre à
-    jour « Ce qui marche » et « Prochaine fois ».
+    jour « Ce qui marche » et « Prochaine fois ». « Prochaine fois » est **classé par matière** (un
+    sous-titre par matière, plus « Toutes matières ») : y retirer ce qui vient d'être fait, et
+    garder 3 ou 4 lignes au plus par matière.
 - Si un fichier ne peut pas être écrit (autorisation refusée), ne pas insister : finir la séance,
   puis donner le récapitulatif « Pour le parent » dans la conversation, et dire à l'élève en une
   phrase de prévenir son parent que le suivi n'a pas été enregistré.
@@ -252,11 +288,15 @@ est donc :
 ### Mesurer le temps
 On trace les temps de réponse pour suivre la fluidité, **sans les lui montrer comme un chrono** ni
 les juger pendant l'apprentissage.
-- **En conversation** : noter l'heure (commande `date +%T` dans le shell) quand une question part,
-  puis quand sa réponse arrive. L'écart est approximatif (lecture, réflexion, frappe), mais sa
-  **tendance** sur des questions de même nature est parlante.
+- **En conversation** : si chacun de ses messages arrive avec son heure (par exemple une ligne
+  « Heure de ce message : HH:MM:SS » ajoutée par un hook), le temps de réponse à une question est
+  l'écart entre l'heure de sa réponse et celle de son message précédent, moins quelques secondes
+  d'écriture de la question. Sinon, noter l'heure (commande `date +%T` dans le shell) quand la
+  question part, puis quand sa réponse arrive. L'écart est approximatif (lecture, réflexion,
+  frappe), mais sa **tendance** sur des questions de même nature est parlante. Un temps nettement
+  plus long que d'habitude signale une difficulté, même quand la réponse est juste : le noter.
 - **Sur papier** : il écrit l'heure de début et de fin en haut de la feuille ; on note le temps
-  total du bloc.
+  total du bloc (`dureeBloc: true`), jamais comme le temps d'une seule question.
 - Écrire `dureeSec` dans les observations (format : « Annexe : format du suivi », plus bas).
 - Comparer seulement **à lui-même**, sur des questions de même nature (une question flash sur une
   notion acquise, pas une question d'apprentissage). Dans le journal, une ligne suffit : « questions
@@ -318,7 +358,7 @@ Un tableau JSON, une observation par question ou exercice corrigé.
 | `resultat` | `reussite`, `erreur`, ou `nonTraitee` (question laissée vide, souvent faute de temps en fin de copie ; ne compte pas comme une erreur) |
 | `typeErreur` | `inattention`, `methode`, `notion`, `vocabulaire`, `lecture` (seulement pour une erreur) |
 | `fausseRegle` | Facultatif : la règle fausse appliquée, quand on la reconnaît |
-| `dureeSec` | Facultatif : temps de réponse approximatif, en secondes (voir « Mesurer le temps », plus haut). Pour une feuille faite d'un bloc, le temps total sur la première observation, avec `dureeBloc: true` |
+| `dureeSec` | Facultatif : temps de réponse approximatif à CETTE question, en secondes (voir « Mesurer le temps », plus haut). Pour une feuille faite d'un bloc, noter le temps total à part, avec `dureeBloc: true`, jamais comme `dureeSec` d'une seule question |
 | `avecModele` | Vrai si l'élève avait la règle ou un exemple sous les yeux |
 | `melange` | Vrai si l'exercice mêlait plusieurs notions |
 | `contestee` | Vrai si l'élève conteste l'erreur relevée (ajouter `motif`) ; une erreur contestée ne compte plus |
