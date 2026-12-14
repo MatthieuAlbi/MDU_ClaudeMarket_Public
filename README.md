@@ -50,14 +50,20 @@ elle est floue (le moteur de la caméra fait un peu de bruit pendant environ 35 
 **Installer**
 1. Télécharger `camera-document-<version>.mcpb` dans les
    [Releases](https://github.com/MatthieuAlbi/MDU_ClaudeMarket_Public/releases/latest).
-2. Double-cliquer dessus, ou le glisser dans Claude Desktop, menu **Paramètres → Extensions**, puis
-   **Installer**.
-3. Brancher la caméra. Si elle ne s'appelle pas « Document… » dans Windows, indiquer une partie de son
+2. Dans Claude Desktop, ouvrir les **Paramètres** et taper « Extensions » dans leur barre de
+   recherche. Le double-clic sur le fichier ne marche pas.
+3. Cliquer sur **Installer une extension…**, choisir le fichier téléchargé, puis **Installer**.
+4. Brancher la caméra. Si elle ne s'appelle pas « Document… » dans Windows, indiquer une partie de son
    nom dans le réglage **Caméra** de l'extension. Sinon, c'est la caméra de plus haute résolution qui
    est prise.
+5. Sur la même page, dans **Autorisations des outils**, régler le groupe **Outils en lecture seule**
+   sur **Toujours autoriser**. Sinon, Claude demandera la permission à chaque photo. Ce groupe ne
+   contient que *Regarder camera*, qui n'enregistre rien.
 
-Le programme n'est pas signé. Si Windows affiche « Windows a protégé votre ordinateur », cliquer sur
-**Informations complémentaires**, puis **Exécuter quand même**. Les images restent sur l'ordinateur
+Ensuite, dans une nouvelle conversation (onglet Chat ou Code), il suffit de dire « prends une photo ».
+
+Le programme n'est pas signé. Si jamais Windows affiche « Windows a protégé votre ordinateur »,
+cliquer sur **Informations complémentaires**, puis **Exécuter quand même**. Les images restent sur l'ordinateur
 et ne partent que dans la conversation Claude où elles sont demandées.
 
 ## Ajouter un plugin à cette marketplace
