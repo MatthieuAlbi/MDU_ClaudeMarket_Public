@@ -1,7 +1,7 @@
 # MDU Claude Market
 
-Marketplace de plugins [Claude Code](https://claude.com/claude-code) : des skills du quotidien,
-partagées pour être utilisables par tous.
+Marketplace de plugins [Claude Code](https://claude.com/claude-code) et d'extensions Claude Desktop :
+des outils du quotidien, partagés pour être utilisables par tous.
 
 ## Installer
 
@@ -36,6 +36,29 @@ Mode d'emploi complet pour les parents : [plugins/soutien-scolaire/README.md](pl
 
 Claude demandera l'autorisation d'écrire dans le dossier : l'accepter pour garder le suivi. Toutes
 les données restent sur l'ordinateur, dans ce dossier ; aucun nom n'y est écrit.
+
+## Extensions Claude Desktop
+
+### Caméra document
+
+Claude regarde lui-même la feuille posée sous une caméra document USB (un visualiseur, par exemple
+l'INSWAN INS-2) : la leçon recopiée en classe, une copie, un exercice du cahier. Il suffit de dire
+« prends une photo » ou « montre-moi la feuille ». Sans fichier à joindre, Claude voit directement
+l'image. Il peut aussi l'enregistrer dans `Images\CamDocCapture`, et refaire la mise au point si
+elle est floue (le moteur de la caméra fait un peu de bruit pendant environ 35 s). Windows uniquement.
+
+**Installer**
+1. Télécharger `camera-document-<version>.mcpb` dans les
+   [Releases](https://github.com/MatthieuAlbi/MDU_ClaudeMarket_Public/releases/latest).
+2. Double-cliquer dessus, ou le glisser dans Claude Desktop, menu **Paramètres → Extensions**, puis
+   **Installer**.
+3. Brancher la caméra. Si elle ne s'appelle pas « Document… » dans Windows, indiquer une partie de son
+   nom dans le réglage **Caméra** de l'extension. Sinon, c'est la caméra de plus haute résolution qui
+   est prise.
+
+Le programme n'est pas signé. Si Windows affiche « Windows a protégé votre ordinateur », cliquer sur
+**Informations complémentaires**, puis **Exécuter quand même**. Les images restent sur l'ordinateur
+et ne partent que dans la conversation Claude où elles sont demandées.
 
 ## Ajouter un plugin à cette marketplace
 
