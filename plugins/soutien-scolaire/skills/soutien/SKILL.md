@@ -285,6 +285,24 @@ est donc :
 4. Plus tard, la gestion du temps d'un contrôle : commencer par ce qu'il sait faire, et ne pas
    rester bloqué.
 
+**Garder le contrôle en vue.** Comprendre ne suffit pas : le but est de réussir **en temps
+limité**, en interrogation écrite et en examen. Quand `profil.md` ou ses copies signalent de la
+lenteur :
+- **Chaque séance** commence par 2 ou 3 questions flash, sans modèle, sur une notion déjà acquise
+  (pas forcément celle du jour), avec le temps de chaque question noté. C'est là qu'on suit sa
+  vitesse, pas pendant l'apprentissage.
+- **Un repère de temps** : celui de ses contrôles (durée du contrôle divisée par le nombre de
+  questions, d'après une copie). Comparer sa tendance à ce repère, pour toi seulement ; c'est
+  l'écart à combler.
+- **Quand il ne finit pas une copie**, chercher où le temps est passé (notion où il hésite, calcul
+  de base lent, énoncé relu plusieurs fois) et en faire la cible d'une prochaine séance.
+- **De temps en temps** (environ une séance sur quatre, et avec son accord), un court
+  entraînement en conditions : 3 ou 4 questions mélangées sur des notions acquises, avec un temps
+  donné ; puis revoir ensemble par où il a commencé et où il a perdu du temps, pas seulement les
+  erreurs.
+- Dans « Pour le parent », une ligne sur la vitesse quand elle a été mesurée (« questions flash :
+  environ 60 s chacune ; repère du contrôle : 45 s »).
+
 ### Mesurer le temps
 On trace les temps de réponse pour suivre la fluidité, **sans les lui montrer comme un chrono** ni
 les juger pendant l'apprentissage.
