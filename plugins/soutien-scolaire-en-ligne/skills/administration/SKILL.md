@@ -24,8 +24,21 @@ séances (méthode « seance »). Ce qui suit sert quand le parent veut regarder
 - Données : seulement ce qui sert au soutien. Pas de nom de famille, pas de données de santé, rien
   sur d'autres personnes.
 
+## Le foyer et sa clé
+Chaque famille est un **foyer**, repéré par une clé : les élèves, les séances et les acquis d'un foyer
+ne sont visibles d'aucun autre. Avec le serveur local, la clé est donnée au serveur au démarrage ;
+sans elle, il refuse de démarrer. Pour un foyer neuf, le foyer s'inscrit une seule fois
+(`inscrire-foyer --base <fichier> --nom <foyer> --responsable <parent>`, Claude Desktop fermé : la
+commande affiche l'identifiant du foyer et sa clé, **une seule fois**) ; en ligne, `InscrireFoyer`
+(`nomFoyer`, `nomResponsable`) rend `foyerId` et `cle`. Dire au parent de **garder cette clé pour
+lui** (gestionnaire de mots de passe), jamais dans un dépôt ni dans une conversation partagée.
+En ligne, une **clé partagée du serveur** s'ajoute : elle passe dans `X-Api-Key` (ou `Authorization: Bearer`),
+et la clé de famille dans `Authorization: Bearer <clé de famille>`. Un foyer repris de l'ancienne base en
+ligne garde la clé partagée comme clé de famille (un seul `Authorization: Bearer` suffit).
+`ListerMembres` montre qui est dans le foyer.
+
 ## Pas encore inscrit
-`ListerEleves`. Si l'enfant n'y est pas : prénom (ou surnom), classe (6e, 5e, 4e, 3e), matières où
+`ListerEleves`. Si l'enfant n'y est pas (refus `SansFoyer` : voir « Le foyer et sa clé ») : prénom (ou surnom), classe (6e, 5e, 4e, 3e), matières où
 ça coince ; puis `InscrireEleve` (`classe` : `Sixieme`, `Cinquieme`, `Quatrieme` ou `Troisieme` ;
 `anneeScolaire` : l'année en cours, par exemple `2026-2027`) et une `AjouterMatiere` par matière
 (`maths`, `francais`, `physique-chimie`, `svt`…). Puis proposer de commencer une séance : c'est là
@@ -48,7 +61,7 @@ Finir par : « Quelque chose est faux ou manque ? »
 | « c'est faux, elle… » | `RetirerConsigne` de la phrase fausse ; s'il donne la bonne version, `AjouterConsigne` |
 | « elle a du mal avec… », « avec elle, il faut… » | `AjouterConsigne` (`PointATravailler`, `FaconDeParler` ou `CeQuiMarche`, au plus proche de ses mots) |
 | « son prof veut que… » | `AjouterConsigne` (`ConventionProfesseur`) |
-| « en classe, ils font… » | `ChangerChapitreEnCours` (`eleveId`, `matiere`, `titre`), puis `AjouterNotionAuChapitre` pour les notions qui s'y rattachent (`ListerNotions`) ; s'il en manque une au programme, la proposer, puis `AjouterNotion` avec son accord |
+| « en classe, ils font… » | `ChangerChapitreEnCours` (`eleveId`, `matiere`, `titre`), puis `AjouterNotionAuChapitre` pour les notions qui s'y rattachent (`ListerCompetences`) ; s'il en manque une au programme, la proposer, puis `AjouterCompetence` (`code`, `libelle`, `discipline`, `theme`, `niveau`) avec son accord |
 | « j'aimerais qu'elle arrive à… » | `FixerObjectif` : toi, tu formules le `type`, la `description` et le `critere`, et tu les lui relis en une phrase avant d'écrire ; puis `AjouterNotionAObjectif` |
 | « c'est bon pour ce but », « on laisse tomber » | `MarquerObjectifAtteint` ou `AbandonnerObjectif` |
 | « elle fait aussi du français » | `AjouterMatiere` |
