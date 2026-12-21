@@ -1,0 +1,7 @@
+{
+  "name": "soutien-scolaire-en-ligne",
+  "version": "1.0.0",
+  "description": "Soutien scolaire avec l'application en ligne : la séance de l'élève et l'administration par un adulte, avec le connecteur MCP soutien-scolaire (serveur hébergé, clé d'accès).",
+  "author": { "name": "MatthieuAlbi" },
+  "keywords": ["soutien scolaire", "maths", "collège", "mcp"]
+}

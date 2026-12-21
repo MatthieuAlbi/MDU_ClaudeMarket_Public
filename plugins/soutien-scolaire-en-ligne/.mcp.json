@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "soutien-scolaire": {
+      "type": "http",
+      "url": "https://soutien-scolaire.192.99.145.72.sslip.io/mcp",
+      "headers": { "X-Api-Key": "${SOUTIEN_SCOLAIRE_CLE}" }
+    }
+  }
+}

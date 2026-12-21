@@ -37,6 +37,13 @@ Mode d'emploi complet pour les parents : [plugins/soutien-scolaire/README.md](pl
 Claude demandera l'autorisation d'écrire dans le dossier : l'accepter pour garder le suivi. Toutes
 les données restent sur l'ordinateur, dans ce dossier ; aucun nom n'y est écrit.
 
+### soutien-scolaire-en-ligne
+
+La même séance, avec le suivi tenu par une application en ligne (connecteur MCP) au lieu de fichiers
+sur le poste : utilisable aussi en mode discussion de Claude. Il faut une **clé d'accès** au serveur,
+donnée par la personne qui l'héberge. Mode d'emploi :
+[plugins/soutien-scolaire-en-ligne/README.md](plugins/soutien-scolaire-en-ligne/README.md).
+
 ## Extensions Claude Desktop
 
 ### Caméra document
