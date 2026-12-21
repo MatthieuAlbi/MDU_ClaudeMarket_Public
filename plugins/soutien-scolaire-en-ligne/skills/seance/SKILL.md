@@ -1,6 +1,6 @@
 ---
 name: seance
-description: Le point d'entrée du soutien scolaire en ligne (connecteur soutien-scolaire) : accueillir un parent qui découvre l'outil, inscrire l'élève en trois questions si besoin, puis mener la séance en direct avec l'élève (situer, sonder, expliquer pas à pas, noter le suivi). À utiliser dès qu'un parent ou un élève parle d'aide aux devoirs ou de difficultés scolaires (« ma fille a du mal en maths », « inscris mon fils », « je bloque sur… », « séance », « on travaille… »), ou lance /seance.
+description: Le point d'entrée du soutien scolaire en ligne (connecteur soutien-scolaire) : accueillir un parent qui découvre l'outil, inscrire l'élève en trois questions si besoin, puis mener la séance en direct avec l'élève (situer, sonder, expliquer pas à pas, noter le suivi). À utiliser dès qu'un parent ou un élève parle d'aide aux devoirs ou de difficultés scolaires (« soutien scolaire », « ma fille a du mal en maths », « inscris mon fils », « je bloque sur… », « séance », « on travaille… »), ou lance /seance.
 ---
 
 # Séance avec l'élève : approfondir une notion
@@ -55,10 +55,12 @@ besoin, puis la laisse faire. Donc :
       autre).
    Puis `InscrireEleve` (`nom`, `classe` : `Sixieme`, `Cinquieme`, `Quatrieme` ou `Troisieme`,
    `anneeScolaire` : l'année scolaire en cours, par exemple `2026-2027`) et une `AjouterMatiere` par
-   matière (minuscules, sans accent : `maths`, `francais`, `physique-chimie`, `svt`…). Rien d'autre :
-   pas de questions sur ses difficultés, ce qui marche avec elle ou ses objectifs. Dire au parent en
-   une phrase que le reste s'apprendra pendant les séances, et proposer de commencer tout de suite
-   avec l'élève (« Elle peut s'asseoir et lire elle-même ? »).
+   matière (minuscules, sans accent : `maths`, `francais`, `physique-chimie`, `svt`…). **Rien
+   d'autre** : ne demander au parent ni chapitres, ni type de difficulté, ni bulletin, ni contrôles,
+   ni objectifs ; tout cela viendra de l'élève, en séance. Le parent veut voir l'outil marcher : dire
+   en une phrase que la première séance servira à faire connaissance, et proposer de commencer
+   **tout de suite** avec l'élève (« Elle peut s'installer devant l'écran ? C'est elle qui lira et
+   répondra. »).
 2. **Son profil.** Lire :
    - `ListerConsignes` : ses consignes actives. Elles complètent cette méthode, et **l'emportent sur
      elle** en cas de conflit : `FaconDeParler` (comment lui parler), `CeQuiMarche`,
@@ -128,6 +130,13 @@ Chaque fois que la méthode dit « photo » (leçon, contrôle, feuille de sonda
 - Le sujet : si elle ou le parent l'a donné, on le reprend tel quel. Sinon, **3 propositions au
   plus** (tirées des consignes `ProchaineFois` et du chapitre en cours, `ListerChapitres`), plus
   « autre chose ».
+- **Première séance (aucune séance passée, profil vide)** : partir d'un **document à elle**. Lui
+  proposer, en a/b/c/d : « a) un contrôle ou un devoir où tu as eu du mal, b) une leçon que tu ne
+  comprends pas bien, c) un exercice que tu dois faire, d) je n'ai rien sous la main ». Pour a, b
+  ou c : le lui faire montrer (voir « Voir sa feuille ») ; la matière, le chapitre en cours et les
+  notions se lisent sur le document (`ChangerChapitreEnCours`, `AjouterNotionAuChapitre`), et un
+  contrôle corrigé sert de sondage (voir plus bas). Pour d : lui demander la matière et le chapitre
+  qu'elle fait en classe, avec des choix. Ne rien demander au parent.
 - **Ouvrir la séance** : `OuvrirSeance` avec l'`eleveId`, la `matiere`, le `sujet` dit avec ses mots,
   l'`objectifId` de l'objectif en cours servi par la séance s'il y en a un, et le `format`
   facultatif. Garder le `seanceId` renvoyé, puis lire la **date de la séance** (`date` de la séance

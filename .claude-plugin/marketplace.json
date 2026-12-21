@@ -19,7 +19,7 @@
       "name": "soutien-scolaire-en-ligne",
       "source": "./plugins/soutien-scolaire-en-ligne",
       "description": "La séance de soutien scolaire et l'administration du profil de l'élève par le parent, branchées sur une application en ligne (connecteur MCP, clé d'accès fournie par l'hébergeur). Marche aussi en mode discussion.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "education",
       "keywords": ["soutien scolaire", "maths", "collège", "mcp", "en ligne"]
     }
