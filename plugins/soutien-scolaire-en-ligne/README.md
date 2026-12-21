@@ -22,12 +22,18 @@ Deux skills :
 2. Personnaliser → Plugins : ajouter la marketplace `MatthieuAlbi/MDU_ClaudeMarket_Public`, puis
    installer `soutien-scolaire-en-ligne`.
 
-**Claude Code** : définir la variable d'environnement `SOUTIEN_SCOLAIRE_CLE` (la clé), puis
+**Claude Code** :
 ```
 /plugin marketplace add MatthieuAlbi/MDU_ClaudeMarket_Public
 /plugin install soutien-scolaire-en-ligne@mdu-claude-market
 ```
+puis, dans un terminal, ajouter le connecteur avec la clé :
+```
+claude mcp add --scope user --transport http soutien-scolaire https://soutien-scolaire.192.99.145.72.sslip.io/mcp --header "X-Api-Key: <la clé>"
+```
 
 ## Commencer
-Dire à Claude « inscris mon enfant » (skill `administration`), puis, avec l'enfant, « séance » ou
-« je bloque sur… » (skill `seance`).
+Dire simplement à Claude ce qui se passe (« ma fille a du mal en maths ») : il inscrit l'enfant en
+trois questions et propose une première séance. Le reste (ce qui marche avec l'enfant, ses
+difficultés, un but) s'apprend pendant les séances ; « qu'est-ce que tu sais sur ma fille ? »
+montre ce qui a été retenu, pour le corriger.
