@@ -1,6 +1,6 @@
 ---
 name: administration
-description: Avec le parent, hors séance : lui montrer en mots simples ce que l'application de soutien scolaire en ligne sait de son enfant (classe, matières, ce qui a été retenu, chapitre en cours, buts), et corriger ou compléter ce qu'il veut. Facultatif : l'inscription et le profil se font pendant les séances. À utiliser quand le parent dit « qu'est-ce que tu sais sur ma fille ? », « c'est faux, … », « elle est passée en 3e », « elle a changé de chapitre », « ajoute un but », ou lance /administration.
+description: Avec le parent, hors séance : lui montrer en mots simples ce que l'application de soutien scolaire en ligne sait de son enfant (classe, matières, ce qui a été retenu, chapitre en cours, buts), et corriger ou compléter ce qu'il veut. Facultatif : l'inscription et le profil se font pendant les séances. À utiliser quand le parent dit « qu'est-ce que tu sais sur ma fille ? », « c'est faux, … », « elle est passée en 3e », « elle a changé de chapitre », « ajoute un but », « prépare une saison », « je lui ai donné sa récompense », ou lance /administration.
 ---
 
 # Administration : voir et corriger le profil d'un élève, avec le parent
@@ -70,6 +70,36 @@ Valeurs exactes : catégories de `AjouterConsigne` : `FaconDeParler`, `CeQuiMarc
 `PointATravailler`, `ConventionProfesseur`, `ProchaineFois` ; `type` de `FixerObjectif` :
 `RattraperNotions`, `Fluidite`, `LectureEnonce`, `Methode`, `PreparerExamen` ou `Autre`. Au plus
 2 buts en cours par matière et 4 en tout.
+
+## La saison et ses récompenses (seulement si l'outil `CreerSaison` existe)
+Le travail de l'élève rapporte de l'XP tout seul ; à certains totaux, elle gagne une récompense choisie en
+famille. Le parent ne règle que les dates, le rythme et les récompenses. Lui parler de « la saison » et des
+« récompenses », jamais de paliers ni de service.
+
+**Préparer une saison**, une question à la fois, **avec elle** si elle est là :
+1. **Les dates** : le plus simple est de vacances à vacances (5 à 7 semaines). `ListerSaisons` : pas deux
+   saisons en même temps.
+2. **Le rythme** : combien de séances par semaine ? Proposer 3.
+3. **Les récompenses** : une toutes les une à deux semaines, de la petite (choisir le dessert) à la grande (une
+   sortie). Moments partagés plutôt qu'argent. Libellés **sans prénom** ni détail personnel. Toi, tu donnes à
+   chacune une valeur de 1 (petite) à 5 (la plus belle).
+Relire le tout en quelques lignes ; sur son accord, `CreerSaison` (`recompenses` et `valeurs` dans le même
+ordre), puis `ListerRecompensesDeSaison` pour lui montrer l'ordre d'arrivée. En cas d'échec
+(`ServiceExterneIndisponible`), rien n'est créé : on recommence plus tard.
+
+| Il dit… | Tu fais |
+|---|---|
+| « je lui ai donné sa récompense » | `ListerRecompensesDeSaison` : celle à l'état `Debloque` ; `MarquerRecompenseRemise`. Seulement quand il dit l'avoir donnée |
+| « cette semaine, elle a trois contrôles », « elle est malade » | `AllegerSemaine` : moins de séances cette semaine-là |
+| « c'est trop loin, elle se décourage » | `BaisserSeuilDeSaison` ; un seuil ne remonte jamais |
+| « on ajoute une récompense » | `AjouterRecompenseDeSaison`, à un total au-dessus du dernier |
+| « on prolonge » | `ReporterFinDeSaison` ; la fin n'avance jamais |
+| « où elle en est ? » | `ConsulterSaison` et `ListerRecompensesDeSaison` (pas `FaireLePoint`, qui annoncerait l'XP à sa place) |
+| « elle peut voir ça où ? » | `LienDeLaSaison` : la page de sa saison, à garder en favori. Prévenir que toute personne qui a le lien voit la page (sans nom, sans rien pouvoir changer) |
+| « une séance n'a pas été comptée » | `FaireLePoint`, puis `ListerGainsRefuses` : lui dire la raison simplement ; c'est un réglage à corriger, pas une faute de l'élève |
+
+Rien de gagné ne se reprend, et une mauvaise note n'enlève rien : si le parent le demande, le lui dire, et
+proposer plutôt un but.
 
 ## Un ancien suivi en fichiers
 Si le parent a un suivi tenu avant l'application (un fichier `observations.json`), il ne s'importe
