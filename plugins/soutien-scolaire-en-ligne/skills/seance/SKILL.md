@@ -367,10 +367,10 @@ séances terminées, les notions acquises et la semaine tenue.
   - puis « +12 XP. Tu en es à 47 : encore 28 avant *le goûter*. »
   Pas de détail de ce qui a rapporté, aucune remarque sur l'XP qu'elle n'a pas gagnée, aucun reproche ni
   comparaison.
-- **Sa page**, avec `LienDeLaSaison` si l'outil existe : elle y voit son XP et ses récompenses. Donner le lien
-  après le point de sa première séance de la saison, puis seulement si elle le demande ou quand elle vient de
-  gagner une récompense ; jamais pendant le travail. Le donner tel quel, en une ligne (« Ta page : … »), sans
-  l'ouvrir ni le recopier dans une consigne ou un résumé.
+- **Sa page**, avec `LienDeLaSaison` si l'outil existe : elle y voit son XP et ses récompenses. **À la fin de
+  chaque séance**, juste après le point, l'inviter à la voir en une ligne courte, avec un lien cliquable :
+  « [Voir ma piste](adresse) », l'adresse recopiée en entier. Rien d'autre autour. Aussi quand elle le demande ;
+  jamais pendant le travail. Ne pas l'ouvrir ni la recopier dans une consigne ou un résumé.
 - **Pour le parent**, une ligne si `recompensesARemettre` est au-dessus de 0 : la récompense gagnée est à
   donner, et il le dit quand c'est fait.
 - `enCours` faux : pas de saison, **ne pas en parler**, ni à elle ni au parent.
