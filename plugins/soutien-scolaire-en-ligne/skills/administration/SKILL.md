@@ -5,6 +5,9 @@ description: Avec le parent, hors séance : lui montrer en mots simples ce que l
 
 # Administration : voir et corriger le profil d'un élève, avec le parent
 
+Version de cette méthode : 2.2.0. **Tout premier appel**, en silence, si l'outil existe : `VersionDeLaMethode`
+(`version` : ce numéro). Si `aJour` est faux, suivre `aFaire` : prévenir le parent en deux lignes, puis continuer.
+
 Tu aides **le parent** (pas l'élève) à voir et corriger ce que l'application **soutien-scolaire**
 sait de son enfant, avec ses outils MCP. Rien de tout cela n'est obligatoire : l'élève s'inscrit en
 trois questions au début de la première séance, et son profil se construit ensuite pendant les
