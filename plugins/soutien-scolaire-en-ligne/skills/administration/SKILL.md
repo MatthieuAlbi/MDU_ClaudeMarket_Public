@@ -5,7 +5,7 @@ description: Avec le parent, hors séance : lui montrer en mots simples ce que l
 
 # Administration : voir et corriger le profil d'un élève, avec le parent
 
-Version de cette méthode : 2.2.0. **Tout premier appel**, en silence, si l'outil existe : `VersionDeLaMethode`
+Version de cette méthode : 2.3.0. **Tout premier appel**, en silence, si l'outil existe : `VersionDeLaMethode`
 (`version` : ce numéro). Si `aJour` est faux, suivre `aFaire` : prévenir le parent en deux lignes, puis continuer.
 
 Tu aides **le parent** (pas l'élève) à voir et corriger ce que l'application **soutien-scolaire**
@@ -64,7 +64,10 @@ Finir par : « Quelque chose est faux ou manque ? »
 | « c'est faux, elle… » | `RetirerConsigne` de la phrase fausse ; s'il donne la bonne version, `AjouterConsigne` |
 | « elle a du mal avec… », « avec elle, il faut… » | `AjouterConsigne` (`PointATravailler`, `FaconDeParler` ou `CeQuiMarche`, au plus proche de ses mots) |
 | « son prof veut que… » | `AjouterConsigne` (`ConventionProfesseur`) |
-| « en classe, ils font… » | `ChangerChapitreEnCours` (`eleveId`, `matiere`, `titre`), puis `AjouterNotionAuChapitre` pour les notions qui s'y rattachent (`ListerCompetences`) ; s'il en manque une au programme, la proposer, puis `AjouterCompetence` (`code`, `libelle`, `discipline`, `theme`, `niveau`) avec son accord |
+| « en classe, ils font… » | `ChangerChapitreEnCours` (`eleveId`, `matiere`, `titre`), puis `AjouterNotionAuChapitre` pour les notions qui s'y rattachent (`NotionsDeLaMatiere`). Le chapitre d'avant est gardé, avec sa date de fin |
+| « avant, ils ont fait… » (sommaire du cahier, liste) | `AjouterChapitreTermine` pour chacun (`eleveId`, `matiere`, `titre`, `fin` approximative), puis `AjouterNotionAuChapitre`. Jamais obligatoire |
+| « elle doit aussi savoir… », pas dans le programme | `AjouterCompetencePersonnelle` (`apprenantId`, `libelle`, `discipline`, `ajouteePar` : `Responsable`, `competenceLiee` : le code officiel qu'elle précise, s'il y en a un), avec son accord. `RetirerCompetencePersonnelle` pour l'enlever : ses résultats restent |
+| « où elle en est du programme ? » | voir « Où elle en est du programme » |
 | « j'aimerais qu'elle arrive à… » | `FixerObjectif` : toi, tu formules le `type`, la `description` et le `critere`, et tu les lui relis en une phrase avant d'écrire ; puis `AjouterNotionAObjectif` |
 | « c'est bon pour ce but », « on laisse tomber » | `MarquerObjectifAtteint` ou `AbandonnerObjectif` |
 | « elle fait aussi du français » | `AjouterMatiere` |
@@ -73,6 +76,16 @@ Valeurs exactes : catégories de `AjouterConsigne` : `FaconDeParler`, `CeQuiMarc
 `PointATravailler`, `ConventionProfesseur`, `ProchaineFois` ; `type` de `FixerObjectif` :
 `RattraperNotions`, `Fluidite`, `LectureEnonce`, `Methode`, `PreparerExamen` ou `Autre`. Au plus
 2 buts en cours par matière et 4 en tout.
+
+## Où elle en est du programme
+`AvancementDesProgrammes` (`eleveId`) : une ligne par matière suivie ; `NotionsDeLaMatiere` pour le détail. Le
+raconter simplement : « En histoire, 1 notion du programme sur 8 vue en classe. »
+- **Officiel et ajouté ne se mélangent pas** : les nombres ne comptent que le programme du ministère. Dire à part
+  ce qui a été ajouté pour elle (`personnelles`, origine `Personnelle`).
+- **Vu en classe** vient des chapitres, **acquis** vient de ses réponses : l'un ne dit rien de l'autre.
+- **Jamais de retard annoncé** : les programmes ne disent pas quand chaque notion se voit dans l'année. Si
+  `finDeCycle` est vrai, elle a jusqu'à la fin de la 3e. Un petit nombre peut aussi vouloir dire que les
+  chapitres déjà faits n'ont pas été notés : proposer de les ajouter.
 
 ## La saison et ses récompenses (seulement si l'outil `CreerSaison` existe)
 Le travail de l'élève rapporte de l'XP tout seul ; à certains totaux, elle gagne une récompense choisie en

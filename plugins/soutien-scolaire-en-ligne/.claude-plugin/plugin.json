@@ -1,6 +1,6 @@
 {
   "name": "soutien-scolaire-en-ligne",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Soutien scolaire avec l'application en ligne : accueil du parent, inscription en trois questions, séances avec l'élève, profil appris en route. Le connecteur soutien-scolaire (serveur hébergé, clé d'accès) s'ajoute à part.",
   "author": { "name": "MatthieuAlbi" },
   "keywords": ["soutien scolaire", "maths", "collège", "mcp"]
