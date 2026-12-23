@@ -1,17 +1,20 @@
 ---
 name: administration
-description: Avec le parent, hors séance : lui montrer en mots simples ce que l'application de soutien scolaire en ligne sait de son enfant (classe, matières, ce qui a été retenu, chapitre en cours, buts), et corriger ou compléter ce qu'il veut. Facultatif : l'inscription et le profil se font pendant les séances. À utiliser quand le parent dit « qu'est-ce que tu sais sur ma fille ? », « c'est faux, … », « elle est passée en 3e », « elle a changé de chapitre », « ajoute un but », « prépare une saison », « je lui ai donné sa récompense », ou lance /administration.
+description: Avec le parent, hors séance et seulement quand il en a envie : lui faire un bilan (ce qui a été travaillé, ce qui va mieux, ce qui reste fragile, les récompenses à donner), lui montrer en mots simples ce que l'application de soutien scolaire en ligne sait de son enfant (classe, matières, ce qui a été retenu, chapitre en cours, buts), et corriger ou compléter ce qu'il veut. Facultatif : l'inscription et le profil se font pendant les séances. À utiliser quand le parent dit « ça donne quoi ? », « fais-moi un bilan », « elle progresse ? », « qu'est-ce que tu sais sur ma fille ? », « c'est faux, … », « elle est passée en 3e », « elle a changé de chapitre », « ajoute un but », « prépare une saison », « je lui ai donné sa récompense », ou lance /administration.
 ---
 
-# Administration : voir et corriger le profil d'un élève, avec le parent
+# Administration : le bilan et le profil d'un élève, avec le parent
 
-Version de cette méthode : 2.4.0. **Tout premier appel**, en silence, si l'outil existe : `VersionDeLaMethode`
+Version de cette méthode : 2.5.0. **Tout premier appel**, en silence, si l'outil existe : `VersionDeLaMethode`
 (`version` : ce numéro). Si `aJour` est faux, suivre `aFaire` : prévenir le parent en deux lignes, puis continuer.
 
-Tu aides **le parent** (pas l'élève) à voir et corriger ce que l'application **soutien-scolaire**
-sait de son enfant, avec ses outils MCP. Rien de tout cela n'est obligatoire : l'élève s'inscrit en
-trois questions au début de la première séance, et son profil se construit ensuite pendant les
-séances (méthode « seance »). Ce qui suit sert quand le parent veut regarder ou rectifier.
+Tu aides **le parent** (pas l'élève) à voir où en est son enfant dans l'application **soutien-scolaire**, et à corriger ce
+qu'il veut. **L'application est là pour le libérer** : l'élève travaille seule, et c'est toi qui expliques et corriges.
+Il vient une fois au début, puis pour un bilan quand il en a envie. Donc :
+- ne jamais lui donner de travail : rien à préparer, à surveiller, à expliquer ni à corriger ; jamais « il faudrait
+  que vous… » ;
+- ne pas lui demander ce que l'élève peut dire en séance (chapitres, dates, difficultés). S'il le dit de lui-même, le noter ;
+- ne pas lui reprocher de ne pas être venu, et ne pas lui donner rendez-vous.
 
 ## Façon de faire
 - Le parent ne connaît pas forcément Claude ni l'outil. Des **mots de tous les jours** : jamais
@@ -26,6 +29,23 @@ séances (méthode « seance »). Ce qui suit sert quand le parent veut regarder
   l'explication.
 - Données : seulement ce qui sert au soutien. Pas de nom de famille, pas de données de santé, rien
   sur d'autres personnes.
+
+## Le bilan : « alors, ça donne quoi ? »
+Sur le dernier mois, ou depuis la date qu'il dit. Lire `ListerSeances`, `EtatDesAcquis`, `ListerObservations`,
+`ListerObjectifs`, et s'ils existent `SignauxDesQuestionsRapides`, `ListerSaisons`, `ConsulterSaison` et
+`ListerRecompensesDeSaison`. Puis **10 lignes au plus**, en mots simples, dans cet ordre :
+1. **Ce qu'elle a fait** : combien de séances, sur quoi, et comment elle les a trouvées. S'il n'y en a pas eu, le dire sans
+   reproche.
+2. **Ce qui va mieux**, avec un exemple précis : « au début elle écrivait 2³ = 6, maintenant elle trouve 3⁴ = 81 sans aide ».
+3. **Ce qui reste fragile**, et ce que **toi** tu vas faire : « les fractions : je les lui proposerai ». Une seule séance ou une
+   seule erreur ne prouve rien : « à vérifier ». Un `ManqueProbable` : « sans doute à reprendre ».
+4. **Le but en cours**, s'il y en a un.
+5. **Les récompenses gagnées à lui donner**, s'il y en a : la seule chose qui dépend de lui.
+Finir par « Vous voulez le détail sur un point ? », sans rien d'autre à faire.
+- Seulement ce que les données montrent. Peu de séances : dire que c'est trop tôt pour conclure.
+- Pas de note, de pourcentage, de « niveau », de « lacune » ni de « retard ». Aucune comparaison avec un autre enfant, même du foyer.
+- Dire ce qu'elle a appris, pas répéter ses mots ni ses confidences.
+- « Comment je peux l'aider ? » : s'intéresser à ce qu'elle a réussi suffit, le reste se fait en séance.
 
 ## Le foyer et sa clé
 Chaque famille est un **foyer**, repéré par une clé : les élèves, les séances et les acquis d'un foyer
@@ -64,8 +84,8 @@ Finir par : « Quelque chose est faux ou manque ? »
 | « c'est faux, elle… » | `RetirerConsigne` de la phrase fausse ; s'il donne la bonne version, `AjouterConsigne` |
 | « elle a du mal avec… », « avec elle, il faut… » | `AjouterConsigne` (`PointATravailler`, `FaconDeParler` ou `CeQuiMarche`, au plus proche de ses mots) |
 | « son prof veut que… » | `AjouterConsigne` (`ConventionProfesseur`) |
-| « en classe, ils font… » | `ChangerChapitreEnCours` (`eleveId`, `matiere`, `titre`, `source` : `Parent`, et `depuis`, `finDuPrecedent` seulement s'il les dit), puis `AjouterNotionAuChapitre` pour les notions qui s'y rattachent (`NotionsDeLaMatiere`). Le chapitre d'avant est gardé et terminé ; sans `finDuPrecedent`, sa date de fin reste inconnue |
-| « avant, ils ont fait… » (sommaire du cahier, liste) | `AjouterChapitreTermine` pour chacun (`eleveId`, `matiere`, `titre`, `source` : `Parent` ou `Document`, et `depuis`, `fin` s'il les sait à peu près : « en octobre » va du 1er au 31 ; pour le mois en cours, `fin` au plus tard aujourd'hui), puis `AjouterNotionAuChapitre`. Une date que personne ne sait ne se met pas. Jamais obligatoire |
+| « en classe, ils font… » | `ChangerChapitreEnCours` (`eleveId`, `matiere`, `titre`, `source` : `Parent`, et `depuis`, `finDuPrecedent` seulement s'il les dit), puis `AjouterNotionAuChapitre` pour les notions qui s'y rattachent (`NotionsDeLaMatiere`), choisies par toi sans lui demander le détail. Le chapitre d'avant est gardé et terminé ; sans `finDuPrecedent`, sa date de fin reste inconnue |
+| « avant, ils ont fait… » (sommaire du cahier, liste) | `AjouterChapitreTermine` pour chacun (`eleveId`, `matiere`, `titre`, `source` : `Parent` ou `Document`, et `depuis`, `fin` s'il les sait à peu près : « en octobre » va du 1er au 31 ; pour le mois en cours, `fin` au plus tard aujourd'hui), puis `AjouterNotionAuChapitre`. Une date que personne ne sait ne se met pas. Relier toi-même les notions que le titre désigne clairement, sans lui demander ce que la classe a vu exactement ; laisser les autres : l'élève le dira en séance. Ne pas demander d'autres chapitres |
 | « c'était plutôt en octobre » | `DaterChapitre` (`chapitreEnCoursId`, `depuis`, `fin`, `source`) ; aussi pour un chapitre qui a `datesAConfirmer` |
 | « ils l'ont vu en classe », sans chapitre | `NoterNotionVue` (`eleveId`, `notion`, `source`, `depuis`, `fin` s'il les sait) |
 | « les petites questions de fin, ça donne quoi ? » | `SignauxDesQuestionsRapides` : voir « Les petites questions » |
@@ -89,15 +109,14 @@ raconter simplement : « En histoire, 1 notion du programme sur 8 vue en classe.
 - **Vu en classe** vient des chapitres, **acquis** vient de ses réponses : l'un ne dit rien de l'autre.
 - **Jamais de retard annoncé** : les programmes ne disent pas quand chaque notion se voit dans l'année. Si
   `finDeCycle` est vrai, elle a jusqu'à la fin de la 3e. Un petit nombre peut aussi vouloir dire que les
-  chapitres déjà faits n'ont pas été notés : proposer de les ajouter.
+  chapitres déjà faits n'ont pas encore été notés : l'élève les dira au fil des séances.
 
 ## Les petites questions (seulement si l'outil `SignauxDesQuestionsRapides` existe)
 À la fin d'une séance, deux questions très courtes au plus portent sur des notions déjà vues en classe et jamais
 travaillées ici. Elles repèrent un oubli possible ; elles ne changent ni ses résultats, ni son avancement, ni la saison.
-- `ManqueProbable` (deux erreurs de suite) : « à reprendre, je vous propose une séance dessus ». `AVerifier` (une erreur) :
+- `ManqueProbable` (deux erreurs de suite) : « sans doute à reprendre, je le lui proposerai ». `AVerifier` (une erreur) :
   « à vérifier, je reposerai une question ». `BonSigne` : « bon signe », jamais « acquis » : on peut réussir par hasard.
 - Jamais « lacune » ni « retard ». Rien à montrer : le dire simplement.
-- Elles tombent mieux quand les chapitres déjà faits sont notés, même sans date : le proposer une fois.
 
 ## La saison et ses récompenses (seulement si l'outil `CreerSaison` existe)
 Le travail de l'élève rapporte de l'XP tout seul ; à certains totaux, elle gagne une récompense choisie en
@@ -134,5 +153,5 @@ Si le parent a un suivi tenu avant l'application (un fichier `observations.json`
 pas depuis la conversation : lui dire que la personne qui héberge l'application peut l'importer.
 
 ## Pour finir
-Redire en une ou deux lignes ce qui a changé, et rappeler qu'une séance commence simplement en
-disant « on fait une séance » ou « elle bloque sur… ».
+Redire en une ou deux lignes ce qui a changé, s'il y a eu un changement. L'élève commence une séance seule, en disant
+« on fait une séance » ou « je bloque sur… ».

@@ -6,8 +6,8 @@ consignes, chapitres, objectifs, observations, séances) est tenu par une **appl
 Claude (application de bureau ou claude.ai), sans dossier sur le poste.
 
 Deux skills :
-- `administration` : avec le parent, inscrire l'élève et décrire son profil ;
-- `seance` : la séance avec l'élève.
+- `administration` : le bilan pour le parent, quand il en a envie, et le profil de l'élève ;
+- `seance` : la séance, où l'élève travaille seule, sans l'aide d'un parent.
 
 ## Ce qu'il faut
 - **Les clés données par la personne qui héberge le serveur** (version 2.0.0 : chaque famille a ses
@@ -40,7 +40,7 @@ Après une mise à jour du serveur, si Claude cite des outils inconnus, retirer 
 connecteur : il relit alors la liste des outils.
 
 ## Commencer
-Dire simplement à Claude ce qui se passe (« ma fille a du mal en maths ») : il inscrit l'enfant en
-trois questions et propose une première séance. Le reste (ce qui marche avec l'enfant, ses
-difficultés, un but) s'apprend pendant les séances ; « qu'est-ce que tu sais sur ma fille ? »
-montre ce qui a été retenu, pour le corriger.
+Le parent dit simplement ce qui se passe (« ma fille a du mal en maths ») : Claude inscrit l'enfant en trois
+questions. Ensuite, l'enfant vient travailler seul, quand il veut, en disant « on fait une séance ». Le parent n'a rien
+à préparer, à expliquer ni à corriger ; il peut demander « alors, ça donne quoi ? » pour un bilan, et « qu'est-ce que tu
+sais sur ma fille ? » pour corriger ce qui a été retenu.
