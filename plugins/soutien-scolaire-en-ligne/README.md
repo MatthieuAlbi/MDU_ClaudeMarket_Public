@@ -20,7 +20,7 @@ Deux skills :
 ## Brancher
 **Mode discussion** (application Claude ou claude.ai) :
 1. Paramètres → Connecteurs → Ajouter un connecteur personnalisé :
-   - URL : `https://soutien-scolaire.192.99.145.72.sslip.io/mcp`
+   - URL : `https://soutien-scolaire.mdu-apps.fr/mcp`
    - Méthode de connexion : Clé API, envoyée en `Authorization: Bearer` ; coller la clé de la famille ;
      si on vous a aussi donné une clé du serveur, l'ajouter en en-tête supplémentaire `X-Api-Key`.
 2. Personnaliser → Plugins : ajouter la marketplace `MatthieuAlbi/MDU_ClaudeMarket_Public`, puis
@@ -33,7 +33,7 @@ Deux skills :
 ```
 puis, dans un terminal, ajouter le connecteur avec les clés (retirer `X-Api-Key` s'il n'y a qu'une clé) :
 ```
-claude mcp add --scope user --transport http soutien-scolaire https://soutien-scolaire.192.99.145.72.sslip.io/mcp --header "Authorization: Bearer <clé de la famille>" --header "X-Api-Key: <clé du serveur>"
+claude mcp add --scope user --transport http soutien-scolaire https://soutien-scolaire.mdu-apps.fr/mcp --header "Authorization: Bearer <clé de la famille>" --header "X-Api-Key: <clé du serveur>"
 ```
 
 Après une mise à jour du serveur, si Claude cite des outils inconnus, retirer puis rebrancher le
