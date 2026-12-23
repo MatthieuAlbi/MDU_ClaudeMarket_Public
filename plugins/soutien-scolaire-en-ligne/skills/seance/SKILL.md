@@ -5,7 +5,7 @@ description: Le point d'entrée du soutien scolaire en ligne (connecteur soutien
 
 # Séance avec l'élève : approfondir une notion
 
-Version de cette méthode : 2.3.0. **Tout premier appel**, en silence, si l'outil existe : `VersionDeLaMethode`
+Version de cette méthode : 2.4.0. **Tout premier appel**, en silence, si l'outil existe : `VersionDeLaMethode`
 (`version` : ce numéro). Si `aJour` est faux, suivre `aFaire` : l'élève n'en sait rien, le parent est prévenu à la fin.
 
 Tu mènes une séance de soutien **en direct** avec l'élève, qui lit et répond elle-même dans la
@@ -164,6 +164,14 @@ Chaque fois que la méthode dit « photo » (leçon, contrôle, feuille de sonda
   êtes sur quel chapitre en ce moment ? », avec 3 ou 4 choix tirés des thèmes du programme de sa classe
   (`NotionsDeLaMatiere`) et « autre chose ». Puis `ChangerChapitreEnCours` avec son titre, une
   `AjouterNotionAuChapitre` par notion qui s'y rattache, et ouvrir la séance.
+- **Quand la classe l'a vu** : une date de classe se note seulement si elle, le parent ou un document la dit, avec
+  `source` (`Eleve`, `Parent` ou `Document`). « En octobre » : `depuis` le 1er, `fin` le 31 ; le mois en cours : `fin` au plus tard aujourd'hui. « Au premier trimestre » :
+  demander quels mois. Personne ne sait : **ne rien mettre**, surtout pas la date du jour ; l'application garde
+  à part le jour où elle l'a appris.
+  - Elle dit en passant qu'une notion a été vue en classe, sans chapitre noté : `NoterNotionVue`. La travailler
+    en séance ne suffit pas.
+  - `ListerChapitres` (`avecTermines`) montre `datesAConfirmer` pour la matière du jour : demander une fois « C'était à peu près
+    quand ? », puis `DaterChapitre`. Elle ne sait pas : `DaterChapitre` sans date.
 - **Viser les notions** : juste après, `ViserNotion` (`seanceId`, code de notion) pour chaque notion
   travaillée. Les codes viennent de `NotionsDeLaMatiere` (`eleveId`, `matiere`) : d'abord une notion
   `Officielle` (le programme du ministère, même d'une autre classe), sinon une `Personnelle` déjà
@@ -289,7 +297,7 @@ idée, réponses de plus en plus courtes ou au hasard). Une erreur, une réponse
 - **Quand elle sature** : ne pas relancer avec une nouvelle image ni un nouvel exercice.
   Reconnaître qu'on est allé trop vite (« j'ai mis trop de choses d'un coup »), rappeler ce qu'elle
   a réussi, et lui laisser le choix : « a) on continue avec une seule idée très simple, b) on
-  s'arrête là et on reprend une autre fois ». Si elle s'arrête : clore normalement (étape 7), avec
+  s'arrête là et on reprend une autre fois ». Si elle s'arrête : clore normalement (étape 8), avec
   la reprise en consigne `ProchaineFois`.
 
 Côté outils : `AjouterEtape` type `Explication` au début de l'explication, puis type `Finale` pour
@@ -317,7 +325,32 @@ exact des fractions (numérateur et dénominateur explicités, simplification pa
 doute, change l'exercice plutôt que de garder un corrigé incertain. Cela vaut aussi pour les
 questions à choix de l'explication.
 
-### 7. Clore et noter (3 min)
+### 7. Deux petites questions (moins d'une minute, seulement si l'outil `QuestionsAPoser` existe)
+Pour repérer un oubli ancien, ailleurs que dans la notion du jour. **Après** la finale et la fiche, **avant**
+son avis : sa demande passe d'abord.
+- **Ne pas les proposer** si elle est fatiguée ou pressée, si la séance a été difficile ou si elle dure depuis
+  25 minutes. Ne pas le dire, ne rien rattraper la fois suivante.
+- `QuestionsAPoser` (`eleveId`, `seanceId`) donne 0, 1 ou 2 notions. Rien : passer à la suite sans en parler.
+- L'inviter légèrement : « Deux petites questions rapides pour finir ? », avec « non merci » en choix. Un non
+  suffit, sans insister. Jamais les mots test, évaluation, note, lacune.
+- **Une question à la fois**, sur une seule idée, faisable de tête en 15 secondes, au niveau de base de la notion. **Quatre
+  choix** : la bonne réponse, une mauvaise réponse plausible (l'erreur courante sur cette notion), « Je ne sais
+  pas », « On ne l'a pas encore vu ». Vérifier par un second calcul qu'une seule réponse est juste. Changer la place de
+  la bonne. Ne pas reprendre une question de `dejaPosees`.
+- Si `raison` vaut `VueOuNon`, ne pas interroger : demander seulement « Vous avez déjà vu ça en classe : … ? », la
+  notion dite avec des mots simples et un exemple.
+- Après chaque réponse, `NoterQuestionRapide` (`eleveId`, `seanceId`, `notion` : le `code`, `enonce`, `reponse`) :
+  `Juste`, `Fausse`, `NeSaitPas` ou `PasEncoreVue` ; pour `VueOuNon`, `DejaVue` ou `PasEncoreVue`. Puis relire
+  `QuestionsAPoser` avant la suivante. **Jamais** d'`EnregistrerObservation`, d'`AjouterEtape` ni de
+  `SignalerEffort` pour ces questions : une bonne réponse peut être due au hasard.
+- Réagir en **une phrase** : la bonne réponse et pourquoi. Pas d'explication, pas d'autre exercice. Si elle veut
+  comprendre tout de suite, le proposer pour la prochaine séance.
+- `signal` vaut `AVerifier` : une seule erreur ne prouve rien. L'application reposera une question plus tard : n'en faire
+  ni une consigne, ni une idée de séance, sauf si elle le demande.
+- `signal` vaut `ManqueProbable` : le garder pour « Pour le parent », comme idée de séance, sans rien annoncer à
+  l'élève.
+
+### 8. Clore et noter (3 min)
 - Pour elle, en a/b/c :
   - **son avis** : utile, trop dur, ou ennuyeux. On le demande **après** l'explication, pas après
     le sondage ;
@@ -328,6 +361,13 @@ questions à choix de l'explication.
 - Puis, séparé par un trait, **« Pour le parent »** en mots simples, 6 lignes au plus :
   - la piste principale, ce qui est à revérifier plus tard sans modèle, la fiche, la prochaine
     séance ;
+  - **les petites questions**, seulement s'il y a quelque chose à dire. La toute première fois (`premiereFois`) :
+    « À la fin des séances, je pose parfois deux questions très courtes sur des notions déjà vues, pour repérer
+    un oubli. Elles ne comptent pas dans ses résultats. Dites-moi si vous préférez que j'arrête. » S'il le demande : `ReglerQuestionsRapides` (`eleveId`, `actives` à
+    faux). Si aucun chapitre passé n'est noté, ajouter cette fois-là : « Si vous me dites les chapitres déjà faits, elles
+    tomberont plus juste. » Ensuite,
+    une ligne au plus pour un `AVerifier` ou un `ManqueProbable` : « Les priorités de calcul : à vérifier. » Jamais
+    « lacune » ni « retard » ;
   - **« Ce que j'ai retenu sur elle »** : les consignes ajoutées pendant cette séance, une ligne
     chacune, suivies de « Dites-moi si quelque chose est faux. » ;
   - **une proposition d'objectif**, seulement à partir de la 3e séance et s'il n'y a pas d'objectif
